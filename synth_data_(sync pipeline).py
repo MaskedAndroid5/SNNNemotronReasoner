@@ -1,8 +1,5 @@
  """
-An alternative architecture for sheaf‑structured synthetic data generation,
-written from the perspective of an NVIDIA infrastructure engineer who
-thinks in terms of **concurrent task pipelines, Pydantic contracts, and
-observability-first design. 
+An alternative architecture for sheaf‑structured synthetic data generation.
 
 Key architectural features:
   1. True async concurrency – all API calls are created as tasks upfront
