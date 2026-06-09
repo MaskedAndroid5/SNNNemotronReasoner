@@ -48,12 +48,18 @@ class ExtractionConfig(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Extraction logic
+# Extraction logic (handles nested braces, fallback numeric)
 # ---------------------------------------------------------------------------
+
+# Matches \boxed{...} with up to 3 levels of nested braces
 BOXED_REGEX = re.compile(
     r'\\boxed\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}'
 )
-FALLBACK_NUMERIC_REGEX = re.compile(r'(?:(?<!\d)[+-]?\d+(?:\.\d+)?(?!\d))')
+
+# Fallback: last integer or decimal number, using lookbehind/lookahead
+FALLBACK_NUMERIC_REGEX = re.compile(
+    r'(?:(?<!\d)[+-]?\d+(?:\.\d+)?(?!\d))'
+)
 
 
 def normalize_response(text: str) -> str:
@@ -111,7 +117,7 @@ def extract_answer_full(text: str) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Test cases
+# Test cases (primary + fallback)
 # ---------------------------------------------------------------------------
 def build_test_cases() -> List[Dict[str, Any]]:
     return [
